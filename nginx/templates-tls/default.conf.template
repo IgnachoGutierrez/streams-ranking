@@ -27,3 +27,22 @@ server {
 
     include snippets/app-proxy.conf;
 }
+
+# www variant: redirected to the bare app domain so the app has a single
+# origin (APP_ORIGIN), which the Spotify login callback depends on. Port 80
+# needs no block of its own: the default_server above already sends every
+# host to https://${APP_DOMAIN}. The certificate must include this name:
+#   certbot ... -d ${APP_DOMAIN} -d www.${APP_DOMAIN}
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name www.${APP_DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${APP_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${APP_DOMAIN}/privkey.pem;
+    include snippets/tls.conf;
+
+    location / {
+        return 301 https://${APP_DOMAIN}$request_uri;
+    }
+}
