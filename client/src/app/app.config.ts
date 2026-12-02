@@ -2,6 +2,7 @@ import { ApplicationConfig, inject, provideAppInitializer, provideZoneChangeDete
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { TitleStrategy, provideRouter, withInMemoryScrolling } from '@angular/router';
 
+import { AdsenseService } from './core/ads/adsense.service';
 import { AnalyticsService } from './core/analytics/analytics.service';
 import { authInterceptor } from './core/auth/auth.interceptor';
 import { AppTitleStrategy } from './core/title/app-title.strategy';
@@ -14,5 +15,6 @@ export const appConfig: ApplicationConfig = {
     { provide: TitleStrategy, useClass: AppTitleStrategy },
     provideHttpClient(withInterceptors([authInterceptor])),
     provideAppInitializer(() => inject(AnalyticsService).init()),
+    provideAppInitializer(() => inject(AdsenseService).init()),
   ]
 };
