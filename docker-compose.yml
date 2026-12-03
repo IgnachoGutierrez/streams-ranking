@@ -28,7 +28,8 @@ services:
       args:
         # Baked into the bundle at build time; empty disables Google Analytics.
         GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
-        # Baked into the bundle and ads.txt at build time; empty disables ads.
+        # AdSense publisher ID (pub-... or ca-pub-...), baked into the bundle
+        # and ads.txt at build time; empty disables ads.
         ADSENSE_CLIENT_ID: ${ADSENSE_CLIENT_ID:-}
     restart: unless-stopped
 
