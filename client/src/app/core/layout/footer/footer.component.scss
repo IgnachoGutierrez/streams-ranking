@@ -1,0 +1,44 @@
+@use '../../../../styles/brand';
+
+:host {
+  display: block;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px;
+  background: brand.$content-bg;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  font-size: 0.875rem;
+
+  @include brand.up {
+    padding: 20px 32px;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  // The button looks like the link next to it.
+  a,
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: brand.$text-body;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:hover {
+      color: brand.$text-light;
+    }
+  }
+}

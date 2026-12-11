@@ -31,6 +31,9 @@ services:
         # AdSense publisher ID (pub-... or ca-pub-...), baked into the bundle
         # and ads.txt at build time; empty disables ads.
         ADSENSE_CLIENT_ID: ${ADSENSE_CLIENT_ID:-}
+        # Shown on the privacy policy page; empty leaves them out.
+        SITE_OPERATOR: ${SITE_OPERATOR:-}
+        SITE_CONTACT_EMAIL: ${SITE_CONTACT_EMAIL:-}
     restart: unless-stopped
 
   server:

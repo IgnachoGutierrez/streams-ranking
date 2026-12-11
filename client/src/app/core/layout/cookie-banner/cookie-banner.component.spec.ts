@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { AnalyticsConsent, AnalyticsService } from '../../analytics/analytics.service';
 import { CookieBannerComponent } from './cookie-banner.component';
@@ -27,7 +28,7 @@ describe('CookieBannerComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [CookieBannerComponent],
-      providers: [{ provide: AnalyticsService, useValue: analytics }],
+      providers: [provideRouter([]), { provide: AnalyticsService, useValue: analytics }],
     }).compileComponents();
     fixture = TestBed.createComponent(CookieBannerComponent);
     host = fixture.nativeElement;

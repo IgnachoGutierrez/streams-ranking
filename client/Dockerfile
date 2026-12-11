@@ -10,6 +10,11 @@ ARG GA_MEASUREMENT_ID=""
 # or ca-pub-<16 digits> (as ad code uses it). Empty disables ads; any other
 # value fails the build rather than silently shipping without ads.
 ARG ADSENSE_CLIENT_ID=""
+# Optional operator name and contact email for the privacy policy page; empty
+# leaves them out. Free text, so Node JSON-encodes them for --define: quotes,
+# apostrophes and accents are safe.
+ARG SITE_OPERATOR=""
+ARG SITE_CONTACT_EMAIL=""
 # Stray whitespace and quotes are dropped, and the ID is normalized to
 # ca-pub-..., the form the bundle expects. ads.txt uses pub-... instead.
 # No ID, no ads.txt (nginx returns 404).
@@ -23,7 +28,9 @@ RUN set -eu; \
     fi; \
     npm run build -- \
       --define "GA_MEASUREMENT_ID='${GA_MEASUREMENT_ID}'" \
-      --define "ADSENSE_CLIENT_ID='$id'"; \
+      --define "ADSENSE_CLIENT_ID='$id'" \
+      --define "SITE_OPERATOR=$(node -p 'JSON.stringify((process.env.SITE_OPERATOR || "").trim())')" \
+      --define "SITE_CONTACT_EMAIL=$(node -p 'JSON.stringify((process.env.SITE_CONTACT_EMAIL || "").trim())')"; \
     if [ -n "$id" ]; then \
       printf 'google.com, %s, DIRECT, f08c47fec0942fa0\n' "${id#ca-}" \
         > dist/streams-ranking-app/browser/ads.txt; \

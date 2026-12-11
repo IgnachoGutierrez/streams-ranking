@@ -1,0 +1,9 @@
+<footer class="footer">
+  <span>© {{ year }} {{ appName }}</span>
+  <nav class="footer__links" aria-label="Legal">
+    <a routerLink="/privacidad">Política de privacidad</a>
+    @if (analytics.enabled()) {
+      <button type="button" (click)="changeCookies()">Configurar cookies</button>
+    }
+  </nav>
+</footer>

@@ -1,12 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 
 import { AnalyticsService } from '../../analytics/analytics.service';
 
 /** Asks for analytics consent. Hidden when analytics is off or the user has chosen. */
 @Component({
   selector: 'app-cookie-banner',
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, RouterLink],
   templateUrl: './cookie-banner.component.html',
   styleUrl: './cookie-banner.component.scss',
 })

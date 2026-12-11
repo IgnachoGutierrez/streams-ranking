@@ -43,3 +43,9 @@
     flex: 1;
   }
 }
+
+a {
+  color: brand.$text-light;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}

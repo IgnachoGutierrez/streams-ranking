@@ -4,4 +4,7 @@ export const environment = {
     gaMeasurementId: '',
     // Ads stay off in development.
     adsenseClientId: '',
+    // Left out of the privacy policy page in development.
+    siteOperator: '',
+    siteContactEmail: '',
 };

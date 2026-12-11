@@ -1,0 +1,166 @@
+<main class="privacy">
+  <article>
+    <h1>Política de privacidad</h1>
+    <p class="privacy__updated">Última actualización: {{ lastUpdated }}</p>
+
+    <p>
+      Esta política explica qué datos usa {{ appName }}, para qué y qué podés hacer al respecto.
+      En resumen: no tenemos cuentas de usuario ni base de datos, no guardamos tus rankings y no
+      vendemos tus datos. El sitio se financia con publicidad de Google AdSense.
+    </p>
+
+    @if (operator || contactEmail) {
+      <h2>Quién es responsable</h2>
+      <p class="privacy__contact">
+        @if (operator) {
+          El responsable de este sitio es {{ operator }}.
+        }
+        @if (contactEmail) {
+          Para cualquier consulta sobre tus datos, escribinos a
+          <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>.
+        }
+      </p>
+    }
+
+    <h2>Qué datos usamos</h2>
+    <h3>Tu cuenta de Spotify</h3>
+    <p>
+      Cuando iniciás sesión con Spotify, nos autorizás un único permiso:
+      <strong>ver tus artistas y canciones más escuchados</strong> (<code>user-top-read</code>).
+      No accedemos a tu email, tu contraseña, tus playlists ni tus datos de pago.
+    </p>
+    <p>
+      Tus rankings se le piden a Spotify cada vez que los ves y se muestran en tu navegador. No
+      los guardamos en ningún servidor.
+    </p>
+
+    <h3>Géneros musicales (Last.fm)</h3>
+    <p>
+      Para mostrar el género de cada artista, le enviamos a Last.fm el nombre del artista. No le
+      enviamos ningún dato sobre vos.
+    </p>
+
+    <h3>Registros técnicos</h3>
+    <p>
+      Como cualquier sitio web, nuestro servidor registra datos técnicos de cada visita, como la
+      dirección IP, el navegador, la fecha y la página pedida, además de los errores. Los usamos
+      solo para mantener el sitio funcionando y seguro, y los conservamos únicamente el tiempo
+      necesario para eso.
+    </p>
+
+    <h2>Cookies y almacenamiento local</h2>
+    <div class="privacy__table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Para qué</th>
+            <th scope="col">Duración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>spotify_auth_state</code></td>
+            <td>Protege el inicio de sesión con Spotify. Necesaria.</td>
+            <td>10 minutos</td>
+          </tr>
+          <tr>
+            <td><code>spotify_access_token</code></td>
+            <td>Te mantiene conectado para pedir tus rankings a Spotify. Necesaria.</td>
+            <td>1 hora</td>
+          </tr>
+          <tr>
+            <td><code>spotify_refresh_token</code></td>
+            <td>Renueva tu sesión sin volver a iniciarla. Necesaria.</td>
+            <td>30 días</td>
+          </tr>
+          <tr>
+            <td><code>analytics-consent</code> (almacenamiento local)</td>
+            <td>Recuerda si aceptaste o rechazaste las cookies de análisis.</td>
+            <td>Hasta que la borres</td>
+          </tr>
+          <tr>
+            <td><code>_ga</code>, <code>_ga_*</code></td>
+            <td>Google Analytics. Solo si las aceptás.</td>
+            <td>Hasta 2 años</td>
+          </tr>
+          <tr>
+            <td>Cookies de Google</td>
+            <td>Publicidad de Google AdSense (ver más abajo).</td>
+            <td>Según Google</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Las cookies de Spotify no se pueden leer desde el navegador y solo se envían a nuestro
+      servidor. Podés borrar todas las cookies desde la configuración de tu navegador.
+    </p>
+
+    <h2>Análisis de uso (Google Analytics)</h2>
+    <p>
+      Usamos Google Analytics para saber cómo se usa el sitio y mejorarlo, por ejemplo cuántas
+      personas lo visitan y qué páginas ven. Solo se activa si lo aceptás en el aviso de cookies.
+      Podés cambiar tu elección cuando quieras con el enlace “Configurar cookies” al pie de cada
+      página.
+    </p>
+
+    <h2>Publicidad (Google AdSense)</h2>
+    <p>
+      Este sitio muestra anuncios de Google AdSense. Proveedores externos, incluido Google, usan
+      cookies para mostrar anuncios basados en tus visitas anteriores a este sitio y a otros
+      sitios web. Las cookies de publicidad le permiten a Google y a sus socios mostrarte anuncios
+      según esas visitas.
+    </p>
+    <p>
+      Podés desactivar los anuncios personalizados en la
+      <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configuración de
+        anuncios de Google</a>, o desactivar las cookies de otros proveedores en
+      <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>
+      y
+      <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">youronlinechoices.eu</a>.
+    </p>
+    <p>
+      Si visitás el sitio desde el Espacio Económico Europeo, el Reino Unido o Suiza, Google te
+      pide tu consentimiento antes de usar cookies de publicidad, y podés cambiarlo desde ese
+      mismo aviso. Más información sobre
+      <a href="https://policies.google.com/technologies/partner-sites" target="_blank"
+        rel="noopener">cómo usa Google los datos de los sitios que usan sus servicios</a>.
+    </p>
+
+    <h2>Con quién compartimos datos</h2>
+    <p>
+      Solo con los servicios que hacen funcionar el sitio: Spotify (tus rankings), Last.fm
+      (nombres de artistas) y Google (análisis, si lo aceptás, y publicidad). Cada uno trata los
+      datos según su propia política de privacidad. No vendemos tus datos a nadie.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <ul>
+      <li>
+        Podés quitarle el acceso a {{ appName }} en cualquier momento desde
+        <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener">la
+          sección de apps de tu cuenta de Spotify</a>.
+      </li>
+      <li>Podés borrar las cookies y el almacenamiento local desde tu navegador.</li>
+      @if (contactEmail) {
+        <li>
+          Podés pedirnos acceder a tus datos, corregirlos o borrarlos escribiendo a
+          <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>.
+        </li>
+      }
+      <li>Podés presentar un reclamo ante la autoridad de protección de datos de tu país.</li>
+    </ul>
+
+    <h2>Menores de edad</h2>
+    <p>
+      Este sitio no está dirigido a menores de 13 años ni recopila a sabiendas datos de ellos.
+    </p>
+
+    <h2>Cambios en esta política</h2>
+    <p>
+      Si cambiamos esta política, vamos a publicar la nueva versión en esta página con su fecha de
+      actualización.
+    </p>
+  </article>
+</main>

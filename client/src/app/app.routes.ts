@@ -26,4 +26,13 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/most-listened/most-listened.page').then((m) => m.MostListenedPage),
   },
+  {
+    path: 'privacidad',
+    title: 'Política de privacidad',
+    data: {
+      description:
+        'Qué datos usa Streams Ranking, para qué, y qué cookies usan Spotify, Google Analytics y Google AdSense en este sitio.',
+    },
+    loadComponent: () => import('./features/privacy/privacy.page').then((m) => m.PrivacyPage),
+  },
 ];
